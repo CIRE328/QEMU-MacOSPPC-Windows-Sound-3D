@@ -1,0 +1,44 @@
+PowerPC Mac OS X (Leopard/Tiger) on Windows - quick start
+=========================================================
+
+You need: Windows 10/11 (64-bit), Git for Windows, an internet connection,
+about 8 GB free disk space, a GPU driver with Vulkan (any recent NVIDIA, AMD
+or Intel driver), and your own Mac OS X Tiger install disc image (.iso/.cdr/.dmg).
+
+1. Install Git for Windows if you don't have it: https://git-scm.com/download/win
+
+2. Open PowerShell and download the project into a SHORT folder with NO spaces:
+
+     git clone -c core.autocrlf=false https://github.com/CIRE328/QEMU-MacOSPPC-Windows-Sound-3D.git C:\ppcosxkvm
+
+   If you downloaded a prebuilt win-qemu zip from the Releases page instead of
+   building QEMU, unzip it into C:\ppcosxkvm and skip step 4.
+
+3. Unzip THIS zip into C:\ppcosxkvm. When Windows asks about files that already
+   exist, choose "Replace the files in the destination" (NOT "Skip").
+   If you used an older version of this zip before, this is important: keeping an
+   old build-windows.ps1 makes the build fail the same way as before.
+   You should now see ppcosx-gui.exe and build-windows.cmd inside C:\ppcosxkvm
+   next to the original files (firmware, qemu, ppcosx ...).
+
+4. Double-click  build-windows.cmd  (in C:\ppcosxkvm).
+   It installs MSYS2 and compiles QEMU. The first time takes 20-40 minutes.
+   A black window shows progress; leave it open until it says "finished".
+   The first line it prints should be:  build-windows.ps1 v8
+   If it fails, everything it printed is in build-windows.log.
+
+5. Double-click  ppcosx-gui.exe
+   - Click "Install Mac OS X...", pick your Tiger disc image, press "Start installer".
+   - In the installer: Utilities > Disk Utility, erase the QEMU disk as
+     "Mac OS Extended (Journaled)", quit Disk Utility, continue the install.
+   - When it finishes, select your VM in the list and press Start.
+
+Tips
+   - Release the mouse inside the VM with Ctrl+Alt+G.
+   - Tiger gets GPU 3D acceleration through Vulkan. If you see a black screen,
+     set Graphics to "Plain VGA" on the Hardware tab.
+   - "Check setup" in the sidebar tests everything, including Vulkan.
+   - More help: docs\WINDOWS.md. If the build fails, send the last ~30 lines of
+     build-windows.log.
+   - If the build says MSYS2 is broken, open PowerShell in C:\ppcosxkvm and run:
+       powershell -ExecutionPolicy Bypass -File .\build-windows.ps1 -ResetMsys2

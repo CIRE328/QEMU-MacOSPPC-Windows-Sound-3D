@@ -1,0 +1,12 @@
+# Keep LF where a Unix shell reads the file, and never touch binaries.
+# (Git for Windows' default CRLF conversion breaks QEMU's configure script
+# and sha1sum -c; see docs/WINDOWS.md.)
+ppcosx           text eol=lf
+*.sh             text eol=lf
+*.patch          text eol=lf
+*.ps1            text eol=lf
+*.cs             text eol=lf
+*.exe            binary
+*.cmd            text eol=crlf
+firmware/SHA1SUMS text eol=lf
+firmware/**      binary

@@ -1,0 +1,31 @@
+# Your data: disks, ROMs, logs, installer images
+/vm/
+/iso/
+*.qcow2
+*.vmdk
+*.vdi
+*.img
+*.iso
+*.cdr
+*.dmg
+*.toast
+*.rom
+!/firmware/**
+
+# Local-only material (reference docs, Apple/ATI binaries, build venv)
+/assets/
+/ref/
+/.buildenv/
+/.pyvenv/
+# Local test profile for Leopard (paths, logs and machine-specific tweaks)
+/run.ps1
+*.log
+.DS_Store
+__pycache__/
+/prebuilt/
+
+# Windows build output (build-windows.ps1)
+/win-build/
+/win-qemu/
+/ppcosx-gui.exe
+/build-windows.log

@@ -31,7 +31,7 @@ and OpenGL**, while DirectSound provides audio.
 
 | Feature | Status |
 |---|---|
-| Mac OS X 10.5 Leopard (10.5.x) | ✅ Install, boot, Quartz Extreme, Core Image, OpenGL |
+| Mac OS X 10.5 Leopard (10.5.8) | ✅ Install, boot, Quartz Extreme, Core Image, OpenGL |
 | Mac OS X 10.4 Tiger (10.4.11) | ✅ Install, boot, Quartz Extreme, Core Image, OpenGL |
 | 3D acceleration | ✅ Radeon 9700 PRO through Vulkan on the host GPU |
 | Sound | ✅ DirectSound (`-audio dsound`) |

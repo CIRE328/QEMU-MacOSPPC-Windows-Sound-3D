@@ -29,7 +29,7 @@ OpenGL** 都能工作，声音由 DirectSound 提供。
 
 | 功能 | 状态 |
 |---|---|
-| Mac OS X 10.5 Leopard（10.5.x） | ✅ 安装、启动、Quartz Extreme、Core Image、OpenGL |
+| Mac OS X 10.5 Leopard（10.5.8） | ✅ 安装、启动、Quartz Extreme、Core Image、OpenGL |
 | Mac OS X 10.4 Tiger（10.4.11） | ✅ 安装、启动、Quartz Extreme、Core Image、OpenGL |
 | 3D 加速 | ✅ Radeon 9700 PRO，通过宿主 GPU 的 Vulkan |
 | 声音 | ✅ DirectSound（`-audio dsound`） |

@@ -313,6 +313,12 @@ Useful options:
 - **Two GPUs (laptops)?** Use `--vk-device 0` or `--vk-device 1`.
   `ppcosx-gui.exe --list-gpus` prints the Vulkan devices by name; avoid the "Microsoft Direct3D12"
   compatibility entries.
+- **AMD or NVIDIA discrete GPU?** On Windows 11, open **Settings → System → Display → Graphics**.
+  Under **Custom settings for applications**, click **Add desktop app** and add both the prebuilt or
+  self-built `win-qemu\qemu-system-ppc.exe` and `win-qemu\qemu-system-ppcw.exe`. Then find the two
+  entries named **QEMU machine emulators and tools** in the list, open each one's **GPU preference**
+  and select **High performance** (your AMD or NVIDIA GPU) instead of **Power saving** or
+  **Let Windows decide**. This gives QEMU the discrete GPU and usually improves 3D performance.
 - **Vulkan layers cause a black screen or flicker?** The profile sets
   `VK_LOADER_LAYERS_DISABLE=~implicit~`, which disables implicit overlay/capture layers.
 - **First boot is slow.** A few minutes on the grey Apple screen is normal under TCG; the Setup

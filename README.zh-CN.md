@@ -305,6 +305,13 @@ $env:PPCOSX_TB_SIZE = "2048"   # 更大的 TCG 翻译缓存
 - **双显卡笔记本？** 使用 `--vk-device 0` 或 `--vk-device 1`。
   `ppcosx-gui.exe --list-gpus` 会按名称列出 Vulkan 设备；避免选择 “Microsoft Direct3D12” 之类
   的兼容层条目。
+- **设备搭载 AMD 或 NVIDIA 独立显卡？** 以 Windows 11 宿主机为例，打开
+  **设置 → 系统 → 屏幕 → 显示卡**，在下方“应用程序的自定义设置”中点击 **添加桌面应用**，
+  分别添加预编译或自行编译的 `win-qemu\qemu-system-ppc.exe` 和
+  `win-qemu\qemu-system-ppcw.exe`。添加成功后，在列表中找到两个名称为
+  **QEMU machine emulators and tools** 的条目，逐个点击并在 **GPU 首选项** 中选择
+  **高性能**（你的 AMD 或 NVIDIA 独立显卡），而不是“节能”或“让 Windows 决定”，以获得更好的
+  3D 显示性能。
 - **Vulkan 图层导致黑屏或闪烁？** 配置中设置了 `VK_LOADER_LAYERS_DISABLE=~implicit~`，会禁用
   隐式的覆盖/录屏图层。
 - **首次启动很慢。** TCG 下在灰色 Apple 画面停留几分钟是正常的，设置助理可能更久。

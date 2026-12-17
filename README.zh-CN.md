@@ -338,6 +338,10 @@ vm/                        你的磁盘、配置、日志和快照（不进入 g
 iso/                       你的安装镜像和密钥（不进入 git）
 ```
 
+> **说明：** `docs\` 文件夹中的文档以及主目录下的 `README-Base.md` 均来自上游仓库，仅作参考。
+> 它们可能描述原始的 macOS/Linux 流程或 Windows 移植的旧状态；本仓库的权威文档是中英双语的
+> `README.md` 和 `README.zh-CN.md`。
+
 ## 本移植版的 Windows 改动
 
 QEMU 分支通过 `windows\patches\0001-windows-build-fixes.patch` 在 Windows 上构建：

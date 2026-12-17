@@ -349,6 +349,11 @@ vm/                        your disks, profiles, logs and snapshots (not in git)
 iso/                       your installer images and keys (not in git)
 ```
 
+> **Note:** `docs\` and `README-Base.md` were carried over from the upstream repositories. They are
+> kept for reference only and may describe the original macOS/Linux workflow or an older state of
+> the Windows port. The bilingual `README.md` and `README.zh-CN.md` are the authoritative
+> documentation for this repository.
+
 ## Windows changes in this port
 
 The QEMU fork builds on Windows with `windows\patches\0001-windows-build-fixes.patch`:

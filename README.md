@@ -48,7 +48,7 @@ and Tiger 10.4.11.
 
 ## Why Leopard works now
 
-QEMU 2.x could not install Leopard reliably: it usually hung on the boot screen or panicked during
+Some older QEMU versions could not install Leopard reliably: they usually hung on the boot screen or panicked during
 the installer. The current `mac99` model and firmware close the gaps that Leopard depends on. The
 important pieces are:
 

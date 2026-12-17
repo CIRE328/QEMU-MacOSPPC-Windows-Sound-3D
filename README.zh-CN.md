@@ -46,7 +46,7 @@ Tiger 10.4.11 上测试。
 
 ## 为什么现在可以安装 Leopard
 
-QEMU 2.x 时代无法可靠地安装 Leopard：通常会卡在启动画面，或者在安装过程中内核崩溃。现在的
+一些旧版本的 QEMU 无法可靠地安装 Leopard：通常会卡在启动画面，或者在安装过程中内核崩溃。现在的
 `mac99` 机型和固件补齐了 Leopard 依赖的底层能力，关键包括：
 
 1. **用 PMU 取代 CUDA。** Tiger 还能勉强使用旧的 CUDA 芯片，但 Leopard 需要 Power Mac G4 上

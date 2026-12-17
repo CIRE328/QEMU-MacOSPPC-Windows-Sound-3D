@@ -13,7 +13,19 @@ It emulates a Power Mac G4 (`mac99`) with QEMU's `qemu-system-ppc` and gives the
 engine is translated to the host GPU through **Vulkan**. That enables **Quartz Extreme, Core Image
 and OpenGL**, while DirectSound provides audio.
 
-![Mac OS X desktop running on the emulated Radeon 9700](docs/images/desktop.png)
+## Screenshots
+
+| | |
+|---|---|
+| ![About This Mac: Mac OS X 10.5.8, 1.42 GHz PowerPC G4, 2 GB RAM](screenshots/1.png) | ![System Profiler: Power Mac G4 hardware overview](screenshots/2.png) |
+| ![System Profiler: ATI Radeon 9700 Pro, 128 MB VRAM, Quartz Extreme supported](screenshots/3.png) | ![System Profiler: Apple Screamer audio](screenshots/4.png) |
+
+> **3D rendering is not yet perfect.** The Radeon 9700 emulation is a work in progress. Depending on
+> the application and scene, you may see incorrect colors, garbled or misplaced text, missing or
+> distorted polygons, flicker, and other artifacts. "Quartz Extreme: Supported" and
+> "Core Image: Software" in System Profiler describe the driver interface, not pixel-perfect output.
+> If an application renders badly, try `--vga` to confirm the rest of the emulator is healthy, and
+> include a screenshot when reporting the issue.
 
 ## What works
 

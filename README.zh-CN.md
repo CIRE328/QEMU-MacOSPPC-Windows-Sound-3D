@@ -13,7 +13,17 @@
 显卡的 3D 引擎则通过 **Vulkan** 交给宿主 GPU 执行。因此 **Quartz Extreme、Core Image 和
 OpenGL** 都能工作，声音由 DirectSound 提供。
 
-![Mac OS X 桌面运行在模拟的 Radeon 9700 上](docs/images/desktop.png)
+## 截图
+
+| | |
+|---|---|
+| ![关于本机：Mac OS X 10.5.8，1.42 GHz PowerPC G4，2 GB 内存](screenshots/1.png) | ![系统概述：Power Mac G4 硬件概览](screenshots/2.png) |
+| ![系统概述：ATI Radeon 9700 Pro，128 MB 显存，Quartz Extreme 支持](screenshots/3.png) | ![系统概述：Apple Screamer 音频](screenshots/4.png) |
+
+> **3D 渲染仍不完美。** Radeon 9700 模拟仍在开发中。不同应用和场景下可能出现颜色不正确、
+> 文字变花或错位、多边形缺失或变形、闪烁等画面异常。“系统概述”中显示“Quartz Extreme：支持”
+> “Core Image：软件”只代表驱动接口可用，并不代表画面与真机完全一致。如果某个应用渲染异常，
+> 可先用 `--vga` 确认模拟器其他部分正常，并在反馈时附上截图。
 
 ## 功能状态
 

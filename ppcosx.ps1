@@ -16,6 +16,17 @@ $IsWin = ($env:OS -eq 'Windows_NT')
 $Repo = $PSScriptRoot
 function P { [System.IO.Path]::Combine([string[]]$args) }
 
+# SHA1 via .NET: Get-FileHash can be missing when Windows PowerShell inherits PowerShell 7's
+# PSModulePath (it finds the PS7 Microsoft.PowerShell.Utility module first and fails to load it).
+function Get-FileSha1([string]$Path) {
+    $sha = [System.Security.Cryptography.SHA1]::Create()
+    try {
+        $fs = [System.IO.File]::OpenRead($Path)
+        try { return ([System.BitConverter]::ToString($sha.ComputeHash($fs)) -replace '-', '').ToLowerInvariant() }
+        finally { $fs.Dispose() }
+    } finally { $sha.Dispose() }
+}
+
 $VmDir = if ($env:PPCOSX_VM_DIR) { $env:PPCOSX_VM_DIR } else { P $Repo 'vm' }
 $WinQemuDir = P $Repo 'win-qemu'
 $exeExt = if ($IsWin) { '.exe' } else { '' }
@@ -372,7 +383,7 @@ function Cmd-Doctor([string[]]$A) {
         foreach ($line in (Get-Content $sums)) {
             if ($line -match '^([0-9a-fA-F]{40})\s+\*?(.+?)\s*$') {
                 $fp = P $Repo 'firmware' ($Matches[2] -replace '/', [string][System.IO.Path]::DirectorySeparatorChar)
-                if (-not (Test-Path $fp) -or (Get-FileHash -Algorithm SHA1 $fp).Hash.ToLower() -ne $Matches[1].ToLower()) { $sumBad = 1 }
+                if (-not (Test-Path $fp) -or (Get-FileSha1 $fp) -ne $Matches[1].ToLower()) { $sumBad = 1 }
             }
         }
         if ($sumBad -eq 0) { Ok 'firmware checksums' }
